@@ -1495,6 +1495,7 @@ static void eng_render(void *inst, int16_t *out, int frames) {
             s->dly_t += 0.0005f * (dly_target - s->dly_t);           /* a moved TIME knob glides, no clicks */
             float rp = (float)s->dly_w - s->dly_t;
             while (rp < 0) rp += DLY_LEN;
+            if (rp >= DLY_LEN) rp = 0;                               /* a hair below 0 rounds up to DLY_LEN itself */
             int r0 = (int)rp; float fr = rp - r0;
             int r1 = r0 + 1 < DLY_LEN ? r0 + 1 : 0;
             float yl = s->dly[r0] + (s->dly[r1] - s->dly[r0]) * fr;
